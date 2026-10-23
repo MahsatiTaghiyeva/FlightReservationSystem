@@ -4,9 +4,9 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace FlightReservationSystem.Entity.DTOs.Aircraft
+namespace FlightReservationSystem.DataAccess.Configurations
 {
-    internal class CreateAircraftDto
+    internal class TicketConfiguration
     {
     }
 }
