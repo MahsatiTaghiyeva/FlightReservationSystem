@@ -6,7 +6,11 @@ using System.Threading.Tasks;
 
 namespace FlightReservationSystem.Business.DTOs.AirportDto
 {
-    internal class CreateAirportDto
+    public class CreateAirportDto
     {
+        public string Name { get; set; } = null!;
+        public string Code { get; set; } = null!;
+        public string City { get; set; } = null!;
+        public string Country { get; set; } = null!;
     }
 }

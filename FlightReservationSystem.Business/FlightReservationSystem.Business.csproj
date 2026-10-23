@@ -8,7 +8,7 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <Folder Include="DTOs\" />
+    <ProjectReference Include="..\FlightReservationSystem.Entity\FlightReservationSystem.Entity.csproj" />
   </ItemGroup>
 
 </Project>
