@@ -1,10 +1,15 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
-    <OutputType>Exe</OutputType>
+    <OutputType>Library</OutputType>
     <TargetFramework>net9.0</TargetFramework>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
   </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\FlightReservationSystem.Business\FlightReservationSystem.Business.csproj" />
+    <ProjectReference Include="..\FlightReservationSystem.Entity\FlightReservationSystem.Entity.csproj" />
+  </ItemGroup>
 
 </Project>

@@ -16,5 +16,15 @@ namespace FlightReservationSystem.Entity.Entities
         public DateTime DepartureTime { get; set; }
         public DateTime ArrivalTime { get; set; }
         public FlightStatus Status { get; set; }
+        public List<FlightPriceRule> FlightPriceRules { get; set; }
+        public List<Reservation> Reservations { get; set; }
+        public Aircraft Aircraft { get; set; } = null!;
+        public Airport DepartureAirport { get; set; } = null!;
+        public Airport ArrivalAirport { get; set; } = null!;
+        public Flight()
+        {
+            FlightPriceRules = new List<FlightPriceRule>();
+            Reservations = new List<Reservation>();
+        }
     }
 }

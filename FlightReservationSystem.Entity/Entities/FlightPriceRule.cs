@@ -14,5 +14,6 @@ namespace FlightReservationSystem.Entity.Entities
         public decimal BasePrice { get; set; }
         public int AvailableSeatLimit { get; set; }
         public decimal DiscountPercentage { get; set; }
+        public Flight Flight { get; set; } = null!;
     }
 }

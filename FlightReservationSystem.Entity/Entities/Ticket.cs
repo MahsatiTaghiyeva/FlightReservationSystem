@@ -15,5 +15,6 @@ namespace FlightReservationSystem.Entity.Entities
         public decimal BasePrice { get; set; }
         public decimal FinalPrice { get; set; }
         public TicketStatus Status { get; set; }
+        public Reservation Reservation { get; set; } = null!;
     }
 }

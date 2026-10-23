@@ -13,5 +13,10 @@ namespace FlightReservationSystem.Entity.Entities
         public string Email { get; set; } = null!;
         public string PhoneNumber { get; set; } = null!;
         public DateTime DateOfBirth { get; set; }
+        public List<Reservation> Reservations { get; set; }
+        public Passenger()
+        {
+            Reservations = new List<Reservation>();
+        }
     }
 }

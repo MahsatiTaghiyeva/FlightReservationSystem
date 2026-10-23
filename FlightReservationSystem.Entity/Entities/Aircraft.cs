@@ -16,5 +16,11 @@ namespace FlightReservationSystem.Entity.Entities
         public int BusinessClassSeats { get; set; }
         public int EconomyClassSeats { get; set; }
         public AircraftStatus Status { get; set; }
+        public List<Flight> Flights { get; set; }
+        public Aircraft()
+        {
+            Flights = new List<Flight>();
+        }
     }
+    
 }
