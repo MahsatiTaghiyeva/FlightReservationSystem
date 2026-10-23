@@ -6,7 +6,8 @@ using System.Threading.Tasks;
 
 namespace FlightReservationSystem.Entity.Enums
 {
-    internal class ReservationStatus
+    public enum ReservationStatus
     {
+        Pending, Confirmed, Cancelled, Expired
     }
 }

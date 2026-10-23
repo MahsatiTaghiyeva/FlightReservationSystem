@@ -6,7 +6,8 @@ using System.Threading.Tasks;
 
 namespace FlightReservationSystem.Entity.Enums
 {
-    internal class ClassType
+    public enum ClassType
     {
+        Economy, Business
     }
 }
