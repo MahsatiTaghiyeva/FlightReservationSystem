@@ -1,4 +1,4 @@
-
+namespace FlightReservationSystem.Business.DTOs.FlightPriceRuleDto;
 using FlightReservationSystem.Entity.Enums;
 public class CreateFlightPriceRuleDto
 {

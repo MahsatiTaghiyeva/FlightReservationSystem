@@ -1,5 +1,4 @@
-﻿
-namespace FlightReservationSystem.Business.DTOs.ReservationDto
+﻿namespace FlightReservationSystem.Business.DTOs.ReservationDto
 {
     public class CancelReservationDto
     {

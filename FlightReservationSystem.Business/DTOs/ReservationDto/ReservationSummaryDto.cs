@@ -1,5 +1,4 @@
-﻿
-using FlightReservationSystem.Entity.Enums;
+﻿using FlightReservationSystem.Entity.Enums;
 
 namespace FlightReservationSystem.Business.DTOs.ReservationDto
 {

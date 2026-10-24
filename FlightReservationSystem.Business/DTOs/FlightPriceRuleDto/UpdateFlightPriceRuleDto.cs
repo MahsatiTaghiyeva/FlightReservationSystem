@@ -1,3 +1,4 @@
+namespace FlightReservationSystem.Business.DTOs.FlightPriceRuleDto;
 
 public class UpdateFlightPriceRuleDto
 {

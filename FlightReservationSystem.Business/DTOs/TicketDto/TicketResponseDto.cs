@@ -1,4 +1,4 @@
-
+namespace FlightReservationSystem.Business.DTOs.TicketDto;
 using FlightReservationSystem.Entity.Enums;
 public class TicketResponseDto
 {
