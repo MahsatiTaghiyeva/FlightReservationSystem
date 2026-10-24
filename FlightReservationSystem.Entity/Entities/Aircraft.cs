@@ -1,6 +1,4 @@
-﻿using System;
-using System.Threading.Tasks;
-using FlightReservationSystem.Entity.Enums;
+﻿using FlightReservationSystem.Entity.Enums;
 
 namespace FlightReservationSystem.Entity.Entities
 {

@@ -1,7 +1,4 @@
-// FlightId
-// FlightNumber
-// SoldTicketCount
-// TotalRevenue
+
 public class RevenueReportDto
 {
     public int FlightId { get; set; }

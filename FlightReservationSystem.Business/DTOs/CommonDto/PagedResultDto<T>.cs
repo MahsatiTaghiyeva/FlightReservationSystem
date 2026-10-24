@@ -1,8 +1,4 @@
-// Items
-// PageNumber
-// PageSize
-// TotalCount
-// TotalPages
+
 public class PagedResultDto<T>
 {
     public List<T> Items { get; set; } = new List<T>();

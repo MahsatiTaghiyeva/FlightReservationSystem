@@ -1,11 +1,4 @@
-// Id
-// ReservationId
-// FlightNumber
-// SeatNumber
-// ClassType
-// BasePrice
-// FinalPrice
-// Status
+
 using FlightReservationSystem.Entity.Enums;
 public class TicketResponseDto
 {

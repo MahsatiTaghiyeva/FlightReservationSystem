@@ -1,5 +1,4 @@
-﻿using System;
-namespace FlightReservationSystem.Entity.Entities
+﻿namespace FlightReservationSystem.Entity.Entities
 {
     public class BaseEntity : AuditEntity
     {

@@ -1,8 +1,4 @@
-// FlightId
-// ClassType
-// BasePrice
-// AvailableSeatLimit
-// DiscountPercentage
+
 using FlightReservationSystem.Entity.Enums;
 public class CreateFlightPriceRuleDto
 {

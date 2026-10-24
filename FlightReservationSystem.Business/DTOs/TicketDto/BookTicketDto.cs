@@ -1,6 +1,4 @@
-// ReservationId
-// SeatNumber
-// ClassType
+
 using FlightReservationSystem.Entity.Enums;
 public class BookTicketDto
 {

@@ -1,7 +1,4 @@
-// BasePrice
-// AvailableSeatLimit
-// DiscountPercentage
-using FlightReservationSystem.Entity.Enums;
+
 public class UpdateFlightPriceRuleDto
 {
     public decimal BasePrice { get; set; }
