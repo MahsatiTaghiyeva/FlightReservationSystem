@@ -8,7 +8,7 @@ namespace FlightReservationSystem.Business.DTOs.ReservationDto
         public int Id { get; set; }
         public string ReservationCode { get; set; } = null!;
         public string PassengerName { get; set; } = null!;
-        public int FlightNumber { get; set; }
+        public string FlightNumber { get; set; } = null!;
         public DateTime ReservationDate { get; set; }
         public decimal TotalPrice { get; set; }
         public ReservationStatus Status { get; set; }

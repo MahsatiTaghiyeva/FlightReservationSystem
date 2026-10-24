@@ -5,7 +5,7 @@ namespace FlightReservationSystem.Business.DTOs.ReservationDto
 {
     public class ReservationTicketRequestDto
     {
-        public int SeatNumber { get; set; } 
+        public string SeatNumber { get; set; } = null!;
         public ClassType ClassType { get; set; }
     }
 }
