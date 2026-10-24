@@ -7,8 +7,8 @@ namespace FlightReservationSystem.Business.DTOs.FlightDto
     {
         public int FlightId { get; set; }
         public string FlightNumber { get; set; } = null!;
-        public int DepartureAirport { get; set; }
-        public int ArrivalAirport { get; set; }
+        public string DepartureAirport { get; set; } = null!;
+        public string ArrivalAirport { get; set; } = null!;
         public DateTime DepartureTime { get; set; }
         public DateTime ArrivalTime { get; set; }
         public int AvailableEconomySeats { get; set; }

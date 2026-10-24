@@ -10,7 +10,7 @@ namespace FlightReservationSystem.Business.DTOs.ReservationDto
         public DateTime ReservationDate { get; set; }
         public decimal TotalPrice { get; set; }
         public ReservationStatus Status { get; set; }
-        public List<ReservationTicketRequestDto> Tickets { get; set; } = new();
+        public List<TicketResponseDto> Tickets { get; set; } = new();
     }
  }
 

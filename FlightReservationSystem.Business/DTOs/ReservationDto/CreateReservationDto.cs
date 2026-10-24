@@ -4,6 +4,6 @@
     {
         public int PassengerId { get; set; }
         public int FlightId { get; set; }
-        public List<ReservationTicketRequestDto> Tickets { get; set; } = new();
+        public List<TicketResponseDto> Tickets { get; set; } = new();
     }
 }
