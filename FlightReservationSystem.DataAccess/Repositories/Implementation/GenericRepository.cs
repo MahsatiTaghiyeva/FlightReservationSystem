@@ -1,6 +1,6 @@
 using Microsoft.EntityFrameworkCore;
 using FlightReservationSystem.DataAccess.Context;
-
+using FlightReservationSystem.DataAccess.Repositories.Interfaces;
 namespace FlightReservationSystem.DataAccess.Repositories.Implementations;
 
 public class GenericRepository<T> : IGenericRepository<T>
@@ -12,7 +12,7 @@ public class GenericRepository<T> : IGenericRepository<T>
     public GenericRepository(AppDbContext context)
     {
         _context = context;
-        _dbSet = _context.Set<T>();
+        _dbSet = context.Set<T>();
     }
 
     public async Task AddAsync(T entity)
@@ -46,8 +46,9 @@ public class GenericRepository<T> : IGenericRepository<T>
     {
         await _context.SaveChangesAsync();
     }
+
     public IQueryable<T> Query()
     {
-    return _dbSet.AsQueryable();
+        return _dbSet.AsQueryable();
     }
 }

@@ -19,6 +19,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\FlightReservationSystem.Entity\FlightReservationSystem.Entity.csproj" />
+    <ProjectReference Include="..\FlightReservationSystem.DataAccess\FlightReservationSystem.DataAccess.csproj" />
   </ItemGroup>
 
 </Project>
