@@ -1,0 +1,5 @@
+// AddFlightPriceRule()
+// UpdateFlightPriceRule()
+// RemoveFlightPriceRule()
+// GetAllFlightPriceRules()
+// GetFlightPriceRulesByFlightId()

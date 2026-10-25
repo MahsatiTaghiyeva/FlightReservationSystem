@@ -1,0 +1,12 @@
+// CreateFlight()
+// UpdateFlight()
+// CancelFlight()
+// GetAllFlights()
+// GetFlightById()
+// GetFlightByNumber()
+// SearchFlights()
+// GetFlightsByDateInterval()
+// GetFlightsByStatus()
+// GetAvailableFlights()
+// GetAvailableSeats()
+
