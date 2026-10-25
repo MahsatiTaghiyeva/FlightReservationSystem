@@ -46,4 +46,8 @@ public class GenericRepository<T> : IGenericRepository<T>
     {
         await _context.SaveChangesAsync();
     }
+    public IQueryable<T> Query()
+    {
+    return _dbSet.AsQueryable();
+    }
 }
