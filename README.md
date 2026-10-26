@@ -174,5 +174,5 @@ The main menu offers:
 
 ## Author
 
-Your Name · Your University / Course · 2026
+Mahsati Taghiyeva · 2026
 >>>>>>> 79517b4 (add readme file)
