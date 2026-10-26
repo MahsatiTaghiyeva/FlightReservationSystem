@@ -1,4 +1,5 @@
-﻿namespace FlightReservationSystem.Entity.Entities
+﻿using FlightReservationSystem.Entity.Entities.Common;
+namespace FlightReservationSystem.Entity.Entities
 {
     public class Airport : BaseEntity
     {

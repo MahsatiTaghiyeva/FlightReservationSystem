@@ -9,7 +9,14 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Configuration;
+using Microsoft.Extensions.Logging;
+
 var builder = Host.CreateApplicationBuilder(args);
+
+// Hide routine EF Core SQL command logs while keeping warnings and errors.
+builder.Logging.AddFilter(
+    "Microsoft.EntityFrameworkCore.Database.Command",
+    LogLevel.Warning);
 
 var connectionString =
     builder.Configuration.GetConnectionString("DefaultConnection");

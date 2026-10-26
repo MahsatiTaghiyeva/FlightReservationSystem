@@ -12,7 +12,6 @@ internal static class ConsoleHelpers
         Console.WriteLine($" {title.ToUpperInvariant()}");
         Console.WriteLine(new string('=', 54));
     }
-
     public static string ReadRequired(string label)
     {
         while (true)

@@ -1,4 +1,5 @@
-﻿using FlightReservationSystem.Entity.Enums;
+﻿using FlightReservationSystem.Entity.Entities.Common;
+using FlightReservationSystem.Entity.Enums;
 
 namespace FlightReservationSystem.Entity.Entities
 {

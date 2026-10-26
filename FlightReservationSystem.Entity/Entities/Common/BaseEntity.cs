@@ -1,4 +1,4 @@
-﻿namespace FlightReservationSystem.Entity.Entities
+﻿namespace FlightReservationSystem.Entity.Entities.Common
 {
     public class BaseEntity : AuditEntity
     {

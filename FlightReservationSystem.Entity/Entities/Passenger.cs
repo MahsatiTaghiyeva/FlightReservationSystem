@@ -1,4 +1,4 @@
-﻿
+﻿using FlightReservationSystem.Entity.Entities.Common;
 namespace FlightReservationSystem.Entity.Entities
 {
     public class Passenger : BaseEntity

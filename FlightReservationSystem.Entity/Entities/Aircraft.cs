@@ -1,5 +1,5 @@
 ﻿using FlightReservationSystem.Entity.Enums;
-
+using FlightReservationSystem.Entity.Entities.Common;
 namespace FlightReservationSystem.Entity.Entities
 {
     public class Aircraft : BaseEntity
