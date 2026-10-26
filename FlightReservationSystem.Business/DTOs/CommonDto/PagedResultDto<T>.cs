@@ -1,5 +1,5 @@
 
-public class PagedResultDto<T>
+public class PagedResultDto
 {
     public List<T> Items { get; set; } = new List<T>();
     public int PageNumber { get; set; }
