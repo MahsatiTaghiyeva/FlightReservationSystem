@@ -1,6 +1,6 @@
 # ✈️ Flight Reservation System
 
-A console-based flight reservation application built with **C# (.NET 9)**, **Entity Framework Core**, and **SQL Server**. It lets an operator manage aircraft, airports, flights, passengers, price rules, reservations, and tickets, and generate revenue reports.
+A console-based flight reservation application built with **C# (.NET 9)**, **Entity Framework Core**, and **SQL Server**. It lets an operator manage aircraft, airports, flights, passengers, price rules, reservations, and tickets, and generate revenue reports. 
 
 The project is organized in a clean **layered architecture** with dependency injection, a generic repository, DTOs, and AutoMapper.
 
