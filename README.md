@@ -1,8 +1,5 @@
-<<<<<<< HEAD
 # ✈️ Flight Reservation System
 =======
-Your local README content
->>>>>>> 79517b4 (add readme file)<<<<<<< HEAD
 
 =======
 # Flight Reservation System
