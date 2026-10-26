@@ -1,11 +1,11 @@
 <<<<<<< HEAD
-Content from GitHub
+# ✈️ Flight Reservation System
 =======
 Your local README content
 >>>>>>> 79517b4 (add readme file)<<<<<<< HEAD
 
 =======
-# ✈️ Flight Reservation System
+# Flight Reservation System
 
 A console-based flight reservation application built with **C# (.NET 9)**, **Entity Framework Core**, and **SQL Server**. It lets an operator manage aircraft, airports, flights, passengers, price rules, reservations, and tickets, and generate revenue reports.
 
