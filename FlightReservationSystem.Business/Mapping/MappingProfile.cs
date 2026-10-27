@@ -58,7 +58,7 @@ public class MappingProfile : Profile
         CreateMap<UpdatePassengerDto, Passenger>();
 
         CreateMap<Passenger, PassengerResponseDto>();
-
+        // Matching properties
         CreateMap<Reservation, ReservationSummaryDto>()
             .ForMember(
                 d => d.PassengerName,

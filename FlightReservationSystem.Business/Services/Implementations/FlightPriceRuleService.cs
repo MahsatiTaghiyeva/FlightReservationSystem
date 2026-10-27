@@ -26,21 +26,20 @@ public class FlightPriceRuleService : IFlightPriceRuleService
     public async Task<FlightPriceRuleResponseDto>
         AddFlightPriceRuleAsync(CreateFlightPriceRuleDto dto)
     {
-        var flightExists = await _flightRepository
+        var flightExists = await _flightRepository // Access to flight database
             .Query()
-            .AnyAsync(f => f.Id == dto.FlightId);
+            .AnyAsync(f => f.Id == dto.FlightId); // At least one flight mathces the condition
 
         if (!flightExists)
             throw new KeyNotFoundException(
                 $"Flight {dto.FlightId} was not found.");
 
-        // TODO: Validate class uniqueness and price-rule constraints.
         var rule = _mapper.Map<FlightPriceRule>(dto);
 
         await _ruleRepository.AddAsync(rule);
         await _ruleRepository.SaveChangesAsync();
 
-        return _mapper.Map<FlightPriceRuleResponseDto>(rule);
+        return _mapper.Map<FlightPriceRuleResponseDto>(rule); //AutoMapper converts the DTO into a FlightPriceRule entity by mapping matching properties
     }
 
     public async Task<FlightPriceRuleResponseDto>

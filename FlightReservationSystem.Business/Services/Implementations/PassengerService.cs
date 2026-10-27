@@ -105,7 +105,7 @@ public class PassengerService : IPassengerService
     public async Task<List<PassengerResponseDto>> SearchPassengersAsync(
         string searchTerm)
     {
-        searchTerm = searchTerm.Trim();
+        searchTerm = searchTerm.Trim();// This line removes unnecessary spaces from the beginning and end of a string
 
         var passengers = await _passengerRepository
             .Query()

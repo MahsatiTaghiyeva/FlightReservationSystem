@@ -181,17 +181,23 @@ public class FlightService : IFlightService
     public async Task<FlightResponseDto?> GetFlightByNumberAsync(
         string flightNumber)
     {
+    
         var flight = await _flightRepository
             .Query()
             .Include(f => f.Aircraft)
             .Include(f => f.DepartureAirport)
             .Include(f => f.ArrivalAirport)
-            .FirstOrDefaultAsync(
-                f => f.FlightNumber == flightNumber);
+            .FirstOrDefaultAsync(f => f.FlightNumber == flightNumber);
 
-        return flight is null
-            ? null
-            : _mapper.Map<FlightResponseDto>(flight);
+        if (flight == null)
+        {
+            return null;
+        }
+
+        var flightDto = _mapper.Map<FlightResponseDto>(flight);
+
+        return flightDto;
+
     }
 
     public async Task<List<AvailableFlightResponseDto>> SearchFlightsAsync(
@@ -335,23 +341,39 @@ public class FlightService : IFlightService
         int flightId,
         ClassType classType)
     {
+        // Find the flight and load its aircraft.
         var flight = await _flightRepository
             .Query()
             .Include(f => f.Aircraft)
             .FirstOrDefaultAsync(f => f.Id == flightId);
 
-        if (flight is null)
+        // Check whether the flight exists.
+        if (flight == null)
+        {
             throw new KeyNotFoundException("Flight was not found.");
+        }
 
-        if (flight.Status is FlightStatus.Cancelled
-            or FlightStatus.Completed
-            or FlightStatus.Departed)
+        // Check whether the flight is unavailable.
+        if (flight.Status == FlightStatus.Cancelled ||
+            flight.Status == FlightStatus.Completed ||
+            flight.Status == FlightStatus.Departed)
+        {
             return 0;
+        }
 
-        var totalSeats = classType == ClassType.Business
-            ? flight.Aircraft.BusinessClassSeats
-            : flight.Aircraft.EconomyClassSeats;
+        // Get the total seats for the selected class.
+        int totalSeats;
 
+        if (classType == ClassType.Business)
+        {
+            totalSeats = flight.Aircraft.BusinessClassSeats;
+        }
+        else
+        {
+            totalSeats = flight.Aircraft.EconomyClassSeats;
+        }
+
+        // Count tickets that have not been cancelled.
         var soldSeats = await _ticketRepository
             .Query()
             .CountAsync(t =>
@@ -359,7 +381,14 @@ public class FlightService : IFlightService
                 t.ClassType == classType &&
                 t.Status != TicketStatus.Cancelled);
 
-        return Math.Max(0, totalSeats - soldSeats);
+        // Calculate and return the available seats.
+        int availableSeats = totalSeats - soldSeats;
+
+        if (availableSeats < 0)
+        {
+            availableSeats = 0;
+        }
+            return availableSeats;
     }
 
     private async Task<FlightResponseDto>
@@ -367,8 +396,12 @@ public class FlightService : IFlightService
     {
         var result = await GetFlightByIdAsync(flightId);
 
-        return result ?? throw new KeyNotFoundException(
-            "The saved flight could not be found.");
+        if (result == null)
+        {
+            throw new KeyNotFoundException("The saved flight could not be found.");
+        }
+
+        return result;
     }
 
     private static void ValidateFlightTimes(

@@ -2,7 +2,7 @@ using System.Globalization;
 using System.Reflection;
 
 namespace FlightReservationSystem.Presentation.Menus;
-
+         //we do not create an object, call directly
 internal static class ConsoleHelpers
 {
     public static void Header(string title)

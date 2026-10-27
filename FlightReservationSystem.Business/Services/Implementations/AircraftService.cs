@@ -81,16 +81,21 @@ public class AircraftService : IAircraftService
     {
         var aircraft = await _aircraftRepository.GetByIdAsync(aircraftId);
 
-        return aircraft is null
-            ? null
-            : _mapper.Map<AircraftResponseDto>(aircraft);
+        if (aircraft == null)
+        {
+            return null;
+        }
+        else
+        {
+            return _mapper.Map<AircraftResponseDto>(aircraft);
+        }
     }
 
     public async Task<List<AircraftResponseDto>> GetAircraftsByStatus(
         AircraftStatus status)
     {
         var aircrafts = await _aircraftRepository
-            .Query()
+            .Query() // IQueryable, allows you to build a database query
             .Where(a => a.Status == status)
             .ToListAsync();
 

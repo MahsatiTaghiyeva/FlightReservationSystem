@@ -11,12 +11,13 @@ namespace FlightReservationSystem.Business.Services.Implementations;
 
 public class TicketService : ITicketService
 {
-    private readonly AppDbContext _context;
+    private readonly AppDbContext _context; // Access to database through EF core
     private readonly IGenericRepository<Ticket> _ticketRepository;
     private readonly IGenericRepository<Reservation> _reservationRepository;
     private readonly IGenericRepository<FlightPriceRule> _priceRuleRepository;
-    private readonly IMapper _mapper;
+    private readonly IMapper _mapper; // Automapper
 
+// Constructor
     public TicketService(
         AppDbContext context,
         IGenericRepository<Ticket> ticketRepository,

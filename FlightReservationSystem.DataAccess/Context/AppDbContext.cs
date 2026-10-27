@@ -18,6 +18,7 @@ public class AppDbContext : DbContext
     public DbSet<FlightPriceRule> FlightPriceRules => Set<FlightPriceRule>();
     public DbSet<Ticket> Tickets => Set<Ticket>();
 
+//OnModelCreating to configure how our entities map to the database, and ApplyConfigurationsFromAssembly automatically finds and applies their configuration classes.
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         base.OnModelCreating(modelBuilder);

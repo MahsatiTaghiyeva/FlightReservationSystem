@@ -37,105 +37,116 @@ public class ReservationService : IReservationService
         _mapper = mapper;
     }
 
-    public async Task<ReservationResponseDto> CreateReservationAsync(
-        CreateReservationDto dto)
+    
+public async Task<ReservationResponseDto> CreateReservationAsync(
+    CreateReservationDto dto)
+{
+    if (dto.Tickets.Count == 0)
     {
-        if (dto.Tickets.Count == 0)
-        {
-            throw new ArgumentException(
-                "A reservation must contain at least one ticket.");
-        }
+        throw new ArgumentException(
+            "A reservation must contain at least one ticket.");
+    }
 
-        var passengerExists = await _passengerRepository
-            .Query()
-            .AnyAsync(p => p.Id == dto.PassengerId);
+    // Check whether the passenger exists.
+    var passengerExists = await _passengerRepository
+        .Query()
+        .AnyAsync(p => p.Id == dto.PassengerId);
 
-        if (!passengerExists)
-        {
-            throw new KeyNotFoundException(
-                $"Passenger {dto.PassengerId} was not found.");
-        }
+    if (!passengerExists)
+    {
+        throw new KeyNotFoundException(
+            $"Passenger {dto.PassengerId} was not found.");
+    }
 
-        var flight = await _flightRepository
-            .Query()
-            .Include(f => f.Aircraft)
-            .FirstOrDefaultAsync(f => f.Id == dto.FlightId);
+    // Find the flight and load its aircraft.
+    var flight = await _flightRepository
+        .Query()
+        .Include(f => f.Aircraft)
+        .FirstOrDefaultAsync(f => f.Id == dto.FlightId);
 
-        if (flight is null)
-        {
-            throw new KeyNotFoundException(
-                $"Flight {dto.FlightId} was not found.");
-        }
+    if (flight == null)
+    {
+        throw new KeyNotFoundException(
+            $"Flight {dto.FlightId} was not found.");
+    }
 
-        if (flight.Status != FlightStatus.Scheduled &&
-            flight.Status != FlightStatus.Boarding)
-        {
-            throw new InvalidOperationException(
-                "Reservations are only allowed for scheduled or boarding flights.");
-        }
+    // Only scheduled or boarding flights can be booked.
+    if (flight.Status != FlightStatus.Scheduled &&
+        flight.Status != FlightStatus.Boarding)
+    {
+        throw new InvalidOperationException(
+            "Reservations are only allowed for scheduled or boarding flights.");
+    }
 
-        var requestedSeats = dto.Tickets
-            .Select(t => t.SeatNumber.Trim())
-            .ToList();
+    // Get all requested seat numbers.
+    var requestedSeats = dto.Tickets
+        .Select(t => t.SeatNumber.Trim())
+        .ToList();
 
-        if (requestedSeats.Any(string.IsNullOrWhiteSpace))
-        {
-            throw new ArgumentException(
-                "Seat numbers cannot be empty.");
-        }
+    if (requestedSeats.Any(string.IsNullOrWhiteSpace))
+    {
+        throw new ArgumentException(
+            "Seat numbers cannot be empty.");
+    }
 
-        if (requestedSeats.Distinct(
-                StringComparer.OrdinalIgnoreCase).Count()
-            != requestedSeats.Count)
-        {
-            throw new InvalidOperationException(
-                "The reservation contains duplicate seat numbers.");
-        }
+    // Prevent duplicate seat numbers in the same reservation.
+    if (requestedSeats.Distinct(
+            StringComparer.OrdinalIgnoreCase).Count()
+        != requestedSeats.Count)
+    {
+        throw new InvalidOperationException(
+            "The reservation contains duplicate seat numbers.");
+    }
 
-        await using var transaction =
-            await _context.Database.BeginTransactionAsync();
+    // Create the reservation.
+    var reservation = new Reservation
+    {
+        PassengerId = dto.PassengerId,
+        FlightId = dto.FlightId,
+        ReservationCode = Guid.NewGuid()
+            .ToString("N")[..10]
+            .ToUpperInvariant(),
+        ReservationDate = DateTime.UtcNow,
+        TotalPrice = 0,
+        Status = ReservationStatus.Pending
+    };
 
+    await using (var transaction =
+        await _context.Database.BeginTransactionAsync())
+    {
         try
         {
-            var reservation = new Reservation
-            {
-                PassengerId = dto.PassengerId,
-                FlightId = dto.FlightId,
-                ReservationCode = Guid.NewGuid()
-                    .ToString("N")[..10]
-                    .ToUpperInvariant(),
-                ReservationDate = DateTime.UtcNow,
-                TotalPrice = 0,
-                Status = ReservationStatus.Pending
-            };
-
+            // Save the reservation to generate its ID.
             await _reservationRepository.AddAsync(reservation);
             await _reservationRepository.SaveChangesAsync();
 
             decimal totalPrice = 0;
 
+            // Process each requested ticket.
             foreach (var requestedTicket in dto.Tickets)
             {
                 var seatNumber = requestedTicket.SeatNumber.Trim();
 
+                // Check whether the seat is already booked.
                 var seatAlreadyBooked = await _ticketRepository
-                    .Query()
-                    .AnyAsync(t =>
-                        t.Reservation.FlightId == dto.FlightId &&
-                        t.SeatNumber == seatNumber &&
-                        t.Status != TicketStatus.Cancelled);
-
+                .Query()
+                .AnyAsync(t =>
+                t.Reservation.FlightId == dto.FlightId &&
+                t.SeatNumber == seatNumber &&
+                t.Status != TicketStatus.Cancelled);
                 if (seatAlreadyBooked)
                 {
                     throw new InvalidOperationException(
                         $"Seat {seatNumber} is already booked.");
                 }
 
+                // Determine the total number of seats in this class.
                 var totalSeats =
                     requestedTicket.ClassType == ClassType.Business
                         ? flight.Aircraft.BusinessClassSeats
                         : flight.Aircraft.EconomyClassSeats;
 
+                // Count occupied seats in the requested class.
                 var occupiedSeats = await _ticketRepository
                     .Query()
                     .CountAsync(t =>
@@ -149,22 +160,26 @@ public class ReservationService : IReservationService
                         $"No {requestedTicket.ClassType} seats are available.");
                 }
 
+                // Find the price rule for the requested class.
                 var priceRule = await _priceRuleRepository
                     .Query()
                     .FirstOrDefaultAsync(r =>
                         r.FlightId == dto.FlightId &&
                         r.ClassType == requestedTicket.ClassType);
 
-                if (priceRule is null)
+                if (priceRule == null)
                 {
                     throw new InvalidOperationException(
                         $"No price rule exists for {requestedTicket.ClassType} class.");
                 }
 
+                // Calculate the ticket price after the discount.
                 var basePrice = priceRule.BasePrice;
+
                 var finalPrice = basePrice *
                     (1 - priceRule.DiscountPercentage / 100m);
 
+                // Create the ticket.
                 var ticket = new Ticket
                 {
                     ReservationId = reservation.Id,
@@ -177,27 +192,39 @@ public class ReservationService : IReservationService
 
                 await _ticketRepository.AddAsync(ticket);
 
+                // Add this ticket's price to the reservation total.
                 totalPrice += finalPrice;
             }
 
+            // Update the reservation's total price.
             reservation.TotalPrice = totalPrice;
 
             await _reservationRepository.UpdateAsync(reservation);
             await _reservationRepository.SaveChangesAsync();
 
+            // Commit all database changes.
             await transaction.CommitAsync();
-
-            var result = await GetReservationByIdAsync(reservation.Id);
-
-            return result ?? throw new InvalidOperationException(
-                "The reservation was saved but could not be retrieved.");
         }
         catch
         {
+            // Roll back the transaction if an error occurs.
             await transaction.RollbackAsync();
             throw;
         }
     }
+
+    // Retrieve the reservation after the transaction has finished.
+    var result = await GetReservationByIdAsync(reservation.Id);
+
+    if (result == null)
+    {
+        throw new InvalidOperationException(
+            "The reservation was saved but could not be retrieved.");
+    }
+
+    return result;
+}
+
 
     public async Task<ReservationResponseDto?> ConfirmReservationAsync(
         int reservationId)

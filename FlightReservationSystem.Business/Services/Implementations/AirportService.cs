@@ -12,6 +12,7 @@ public class AirportService : IAirportService
     private readonly IGenericRepository<Airport> _airportRepository;
     private readonly IMapper _mapper;
 
+    //Dependency Injection (DI)
     public AirportService(
         IGenericRepository<Airport> airportRepository,
         IMapper mapper)
@@ -73,9 +74,14 @@ public class AirportService : IAirportService
     {
         var airport = await _airportRepository.GetByIdAsync(airportId);
 
-        return airport is null
-            ? null
-            : _mapper.Map<AirportResponseDto>(airport);
+        if (airport is null)
+        {
+        return null;
+        }
+
+        var airportDto = _mapper.Map<AirportResponseDto>(airport);
+
+        return airportDto;
     }
 
     public async Task<AirportResponseDto?> GetAirportByCodeAsync(
@@ -85,9 +91,14 @@ public class AirportService : IAirportService
             .Query()
             .FirstOrDefaultAsync(a => a.Code == code);
 
-        return airport is null
-            ? null
-            : _mapper.Map<AirportResponseDto>(airport);
+         if (airport is null)
+        {
+            return null;
+        }
+
+        var airportDto = _mapper.Map<AirportResponseDto>(airport);
+
+        return airportDto;
     }
 
     public async Task<List<AirportResponseDto>> SearchAirportsAsync(
